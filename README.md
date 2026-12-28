@@ -2,7 +2,7 @@
 
 Corporate site for 株式会社アイビーコーポレーション, built from the approved top-page design B「中と外をつなぐ」 (inside and outside, connected), chosen on 25 December 2026.
 
-Private repository; GitHub Pages is off. To preview locally: `python -m http.server 4175`, then open http://localhost:4175/
+Preview: https://ychess-apptix.github.io/ivy-site/ (noindex)
 
 ## Pages
 
