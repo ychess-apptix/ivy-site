@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B 中と外をつなぐ | 株式会社アイビーコーポレーション</title>
+<meta name="claude:search" content="A homepage design for a Japanese business support company. A 3D night scene: one glowing line carries a small orange box past four photographs, from systems and data inside a company, through one contact point, out to print and advertising.">
+<link rel="icon" href="img/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;height:84px;display:flex;align-items:center;gap:34px;padding:0 44px;color:#fff;transition:background .3s}
+header.solid{background:#0c1a33f2}
+header .logo{width:196px}
+header nav{display:flex;align-items:center;gap:34px;margin-left:auto;font-size:15px;font-weight:500}
+header nav a:not(.btn){min-height:44px;display:flex;align-items:center}
+header nav a:not(.btn):hover{color:var(--leaf)}
+header .btn{min-height:48px;padding:0 24px;font-size:15px}
+header button{display:none}
+
+/* The journey: the canvas stays, the words scroll over it */
+.trip{position:relative;background:var(--deep);color:#fff}
+.trip .view{position:sticky;top:0;height:100svh;overflow:hidden}
+.trip .view img{position:absolute;inset:0;opacity:.75}
+.gl .trip .view img{display:none}
+.trip canvas{position:absolute;inset:0;width:100%;height:100%}
+.trip .view::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c1a33d9,#0c1a3300 34%,#0c1a3300 72%,#0c1a33b3);pointer-events:none}
+.words{position:relative;margin-top:-100svh;pointer-events:none}
+.words a{pointer-events:auto}
+.words>div{min-height:100svh;padding:120px 64px 72px;display:flex;flex-direction:column}
+.trip h1,.trip h2,.trip h3{color:#fff}
+.hero{align-items:center;text-align:center}
+h1{font-size:clamp(36px,4.9vw,78px);line-height:1.26}
+.hero p{margin-top:16px;max-width:41em;font-size:16px}
+.hero .ends{margin-top:auto;max-width:none;width:100%;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;font-weight:700;font-size:clamp(18px,1.9vw,30px);align-items:end}
+.ends span:first-child{color:#a9cbff}.ends span:last-child{color:#ffb48f}
+.ends span:first-child{text-align:left}.ends span:last-child{text-align:right}
+.ends i{font-style:normal;display:inline-block}
+.stop{justify-content:center}
+.stop>div{width:min(40%,500px)}
+.stop.r{align-items:flex-end}
+.stop h3{font-size:clamp(30px,3.6vw,56px);line-height:1.3}
+.stop .by{font-weight:700;font-size:17px;margin-bottom:10px}
+.stop p:last-child{margin-top:16px}
+.stop.i .by{color:#a9cbff}.stop.o .by{color:#ffb48f}
+.for{position:sticky;top:96px;height:0!important;min-height:0!important;padding:0 64px!important;z-index:2}
+.for h2{font-size:22px;font-weight:700}
+.mid{align-items:center;text-align:center;justify-content:flex-end}
+.mid h3,.fin h3{font-size:clamp(34px,4.6vw,72px);line-height:1.3}
+.mid p{max-width:36em;margin-top:12px}
+.fin{align-items:center;text-align:center}
+
+.sec{padding:128px 64px;max-width:1440px;margin:auto}
+.sec>h2,.h{font-size:clamp(28px,3.2vw,46px)}
+/* Results */
+.res{display:grid;grid-template-columns:1.55fr 1fr;gap:72px 80px;margin-top:40px}
+.res div{border-top:6px solid var(--c);padding-top:22px}
+.res b{display:block;color:var(--navy);line-height:1.1;font:800 clamp(56px,6vw,92px)/1.12 var(--en);letter-spacing:-.02em;white-space:nowrap}
+.res b i{font:700 .34em/1 "Noto Sans JP",sans-serif;letter-spacing:0;margin-left:.15em}
+.res div:first-child b{font-size:clamp(104px,16.5vw,250px);line-height:.95;letter-spacing:-.055em}
+.res div:first-child b i{font-size:.17em;letter-spacing:0}
+.res strong{display:block;font-size:clamp(26px,2.9vw,42px);line-height:1.4;color:var(--navy)}
+.res strong span{display:inline-block}
+.res small{display:block;font-size:15px;font-weight:700;color:var(--ct,var(--c));margin-bottom:8px}
+.res p{margin-top:12px;max-width:34em}
+/* Who we are */
+.who{background:var(--mist)}
+.who .sec{display:grid;grid-template-columns:1.25fr 1fr;gap:88px;align-items:start}
+.who h2{font-size:clamp(34px,5vw,76px);line-height:1.28}
+.who blockquote{font-weight:700;font-size:20px;line-height:1.9;color:var(--navy);margin-top:36px;padding-top:32px;border-top:1px solid #b9c6cf}
+.who .more{margin-top:20px}
+/* Inside and outside, face to face */
+.face{display:grid;grid-template-columns:1fr 1fr}
+.face>div{color:#fff;background:var(--c);padding-bottom:72px}
+.face figure{height:min(46vw,560px);overflow:hidden}
+.face h2{color:#fff;font-size:clamp(28px,3.4vw,52px);padding:52px 64px 0}
+.face article{margin:40px 64px 0;padding-top:28px;border-top:1px solid #ffffff80}
+.face h3{color:#fff;font-size:clamp(22px,2vw,30px)}
+.face .say{font-weight:700;margin:4px 0 12px}
+.face dl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin-top:16px;font-size:15px}
+.face dd{font:800 32px/1.4 var(--en);white-space:nowrap}
+.face dd small{font:500 14px "Noto Sans JP",sans-serif;margin-left:10px}
+/* Quiet part */
+.quiet{display:grid;grid-template-columns:1fr 1.5fr;gap:88px}
+.flow li{display:grid;grid-template-columns:44px 1fr;align-items:center;min-height:56px;border-bottom:1px solid var(--line);font-weight:700;color:var(--navy)}
+.flow b{font:800 22px var(--en);color:var(--ivy)}
+.quiet h2{font-size:28px;margin-bottom:18px}
+.quiet details{border-bottom:1px solid var(--line)}
+.duo{border-top:1px solid var(--line);padding-top:64px!important;display:grid;grid-template-columns:1fr 1.5fr;gap:88px}
+.duo h2{font-size:28px;margin-bottom:10px}
+.end{position:relative;height:100svh;min-height:640px;color:#fff;background:var(--deep);display:flex;align-items:center;overflow:hidden}
+.end img{position:absolute;inset:0}
+.end::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1a33e6,#0c1a3373 45%,#0c1a3300 70%)}
+.end div{position:relative;z-index:1;padding:0 64px;max-width:760px}
+.end h2{color:#fff;font-size:clamp(34px,5.2vw,80px);line-height:1.28}
+.end p{margin:20px 0 34px}
+footer{background:var(--deep);color:#fff;padding:48px 64px;font-size:14px;display:flex;flex-wrap:wrap;gap:20px 56px;justify-content:space-between}
+footer .logo{width:200px;margin-bottom:12px}footer ul{display:flex;flex-wrap:wrap;gap:0 24px;max-width:520px}footer li a{display:inline-flex;min-height:44px;align-items:center}footer li a:hover{text-decoration:underline}footer small{width:100%;font-size:13px;color:#c5d0e0}
+
+@media(max-width:1000px){
+header{height:68px;padding:0 20px;gap:0}header .logo{width:158px}
+header button{display:block;margin-left:auto;background:none;border:1px solid #8fa1c2;border-radius:6px;min-height:44px;padding:0 16px;font-size:15px}
+header nav{position:fixed;inset:68px 0 0;background:var(--deep);flex-direction:column;align-items:stretch;gap:0;padding:16px 24px;display:none;font-size:18px}header nav.open{display:flex}header nav a:not(.btn){min-height:60px;border-bottom:1px solid #33486f}header nav .btn{margin-top:24px;min-height:56px}
+.res,.who .sec,.quiet,.duo{grid-template-columns:minmax(0,1fr);gap:48px}
+.sec{padding:80px 20px}
+}
+@media(max-width:760px){
+.words>div{padding:96px 20px 40px}
+h1{font-size:clamp(26px,7.4vw,48px)}.hero p{font-size:15px;line-height:1.75}
+.hero .ends{font-size:14px;gap:8px;line-height:1.5}
+.stop,.stop.r{justify-content:flex-end;align-items:stretch}.stop>div{width:auto}.stop h3{font-size:30px}
+.for{padding:0 20px!important;top:78px}.for h2{font-size:15px}
+.res div:first-child b{font-size:31vw}
+.face{grid-template-columns:minmax(0,1fr)}.face figure{height:62vw}.face h2{padding:36px 20px 0}.face article{margin:28px 20px 0}.face>div{padding-bottom:52px}
+.fin{padding-top:150px!important}.end img{object-position:88% 50%}.end{align-items:flex-end}.end div{padding:0 20px 56px}.end::after{background:linear-gradient(#0c1a3300 20%,#0c1a33e6 62%)}footer{padding:36px 20px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lk" viewBox="0 0 552 128"><g fill="#fff"><rect width="60" height="60" rx="6"/><rect y="68" width="60" height="60" rx="6"/><rect x="68" y="68" width="60" height="60" rx="6"/></g><path d="M68 60Q68 0 128 0Q128 60 68 60Z" fill="#5fbf84"/><g transform="translate(158 0) scale(.7037)" fill="#fff"><rect width="26" height="108"/><path d="M38 0H68L90 74L112 0H142L106 108H74Z"/><path d="M148 0H179L200 41L221 0H252L214 68V108H186V68Z"/></g><text x="158" y="123" textLength="390" lengthAdjust="spacingAndGlyphs" style="font:700 25px 'Noto Sans JP',sans-serif" fill="#fff">株式会社アイビーコーポレーション</text></symbol></svg>
+<header id="hd"><a href="#main"><svg class="logo" viewBox="0 0 552 128" role="img" aria-label="株式会社アイビーコーポレーション"><use href="#lk"/></svg></a>
+<button type="button" data-menu aria-controls="nav" aria-expanded="false"><span>メニュー</span></button>
+<nav id="nav" aria-label="メイン"><a href="#company">企業情報</a><a href="#service">サービス</a><a href="#case">連携の例</a><a href="#recruit">採用情報</a><a href="#news">お知らせ</a><a class="btn" href="#contact">お問い合わせ</a></nav></header>
+
+<main id="main">
+<section class="trip" id="trip">
+  <div class="view"><img src="img/b1.jpg" alt=""><canvas id="gl" aria-hidden="true"></canvas></div>
+  <div class="words">
+    <div class="hero"><h1><span>情報と表現のちからで、</span><br><span>ビジネスの未来を</span><span>かたちにする。</span></h1><p>IT・印刷・広告──。私たちは、デジタルとリアルの両面から、企業のコミュニケーションと業務変革をワンストップで支援します。</p>
+      <p class="ends"><span>企業の<i>「中」を</i><i>強くする</i></span><span>一つの窓口</span><span>「外」への<i>発信を</i><i>支える</i></span></p></div>
+    <div class="for" id="case"><h2>たとえば、新商品を発売するとき</h2></div>
+    <div class="stop i"><div><p class="by">システム開発</p><h3><span>受注管理</span><span>システムを</span><span>構築</span></h3><p>注文を受ける仕組みを、発売の前に整えます。</p></div></div>
+    <div class="stop i"><div><p class="by">情報処理サービス</p><h3><span>顧客データを</span><span>整備</span></h3><p>重複をなくし、誰に知らせるかを正しくそろえます。</p></div></div>
+    <div class="mid"><h3>一つの窓口</h3><p>事業を横断して情報が共有されるので、施策全体に一貫性が生まれます。</p></div>
+    <div class="stop o r"><div><p class="by">印刷</p><h3><span>商品カタログを</span><span>制作</span></h3><p>企画・デザインから、印刷・納品まで手がけます。</p></div></div>
+    <div class="stop o r"><div><p class="by">広告代理</p><h3><span>Webとリアルの</span><span>販促を展開</span></h3><p>画面で見た商品に、街の店先でもう一度出会えます。</p></div></div>
+    <div class="fin"><h3><span>すべて、一つの窓口で</span><br><span>ご依頼いただけます</span></h3></div>
+  </div>
+</section>
+
+<section class="sec"><h2>4つの事業の実績</h2>
+  <div class="res">
+    <div style="--c:var(--in)"><small>情報処理サービス</small><b>99.9<i>%以上</i></b><p>会員申込書のデータ入力・審査業務で維持した入力精度。開封・仕分けから不備連絡までを、二重入力体制でお引き受けしました。</p></div>
+    <div style="--c:var(--in)"><small>システム開発</small><b>数十<i>時間/月</i></b><p>経理部門のExcel集計・転記作業を自動化し、削減した工数。</p></div>
+    <div style="--c:var(--out);--ct:var(--outt)"><small>印刷</small><strong><span>初めての相手に</span><span>3分で強みが伝わる</span><span>会社案内へ</span></strong><p>BtoB企業の会社案内を全面刷新しました。</p></div>
+    <div style="--c:var(--out);--ct:var(--outt)"><small>広告代理</small><strong><span>問い合わせ単価を</span><span>低減</span></strong><p>店舗ビジネスのお客様に、検索連動型広告と折込チラシを組み合わせました。</p></div>
+  </div></section>
+
+<section class="who" id="company"><div class="sec"><h2><span>業務の中身も、</span><br><span>伝え方も、</span><br><span>変えられる会社です。</span></h2><div><p>情報処理とシステム開発が企業の「中」を強くし、印刷と広告代理が「外」への発信を支える。4つの事業部を、一つの会社の中に併せ持っています。だからこそ、その両方を組み合わせた最適な解決策も、ワンストップでご提案できます。規模や業種は問いません。</p><blockquote>「デジタルの効率性とリアルの温かみ、その両方を兼ね備えた企業として、お客様一社一社と長くお付き合いいただける存在でありたい。」</blockquote><p>代表取締役 竹間 悟</p></div></div></section>
+
+<section class="face" id="service" aria-label="サービス">
+  <div style="--c:#1c4b9c"><figure><img src="img/b3.jpg" alt="夜のオフィスでデータを入力する手元" loading="lazy"></figure><h2>企業の「中」を<wbr>強くする</h2>
+    <article><h3>情報処理サービス</h3><p class="say">正確に、安全に、使える形に。</p><p>データ入力・集計・加工から、業務プロセスのアウトソーシング(BPO)、データ分析・活用支援まで。</p><dl><dt>データ入力 1件あたり</dt><dd>数十円〜</dd></dl></article>
+    <article><h3>システム・ソフトウェア開発</h3><p class="say">「作る」より先に、「なぜ作るか」を考える。</p><p>業務システム・Webシステム・アプリケーションの受託開発、設計、販売。要件定義から保守運用まで一貫して支援します。</p><dl><dt>Excel業務の自動化ツール</dt><dd>数十万円〜</dd></dl></article></div>
+  <div style="--c:#a8461b"><figure><img src="img/b4.jpg" alt="カタログを刷る印刷機" loading="lazy"></figure><h2>「外」への発信を<wbr>支える</h2>
+    <article><h3>印刷</h3><p class="say">目的から逆算する、一歩先の印刷物づくり。</p><p>会社案内・パンフレット・カタログ・チラシなどを、企画・デザインから印刷・納品まで。数十部の小ロットから大部数まで承ります。</p><dl><dt>A4チラシ1,000部、デザイン込みで</dt><dd>3万円〜</dd></dl></article>
+    <article><h3>広告代理</h3><p class="say">「伝えたい」を、「伝わった」に変える。</p><p>Web広告・SNS・マス媒体・交通広告など、メディアを横断した広告戦略の立案と運用を行います。</p><dl><dt>運用代行は広告費の</dt><dd>20%程度<small>最低月額は数万円〜</small></dd></dl></article></div>
+</section>
+
+<section class="sec quiet"><div><h2>ご依頼の流れ</h2><ol class="flow"><li><b>1</b>お問い合わせ</li><li><b>2</b>ヒアリング・現状調査</li><li><b>3</b>お見積り・ご提案</li><li><b>4</b>テスト作業</li><li><b>5</b>ご契約・本作業開始</li><li><b>6</b>納品・運用改善</li></ol></div>
+  <div><h2>よくあるご質問</h2>
+  <details><summary>少量のデータ入力でも依頼できますか?</summary><p>はい。数十件程度の小規模なご依頼から、数十万件規模の大量処理まで、量に応じた体制でお受けします。</p></details>
+  <details><summary>費用はどのくらいかかりますか?</summary><p>内容により異なります。サービスごとの目安は上に記載しています。</p></details>
+  <details><summary>個人情報を含むデータでも安心して任せられますか?</summary><p>機密保持契約の締結、アクセス制限された環境での作業、作業者への教育、データの暗号化授受など、情報セキュリティ対策を徹底しています。</p></details>
+  <details><summary>急ぎの案件にも対応できますか?</summary><p>内容と量によりますが、短納期のご要望にも可能な限り対応いたします。まずは納期のご希望をお聞かせください。</p></details></div></section>
+<section class="sec duo"><div id="news"><h2>お知らせ</h2><p>お知らせは準備中です。</p></div><div id="recruit"><h2>採用情報</h2><p>私たちと一緒に、「情報と表現のちから」を磨きませんか。当社では、共に成長できる仲間を募集しています。</p><a class="more" href="#contact">採用について問い合わせる</a></div></section>
+
+<section class="end" id="contact"><img src="img/b6.jpg" alt="" loading="lazy"><div><h2><span>窓口は、</span><br><span>一つだけです。</span></h2><p>サービスに関するご相談・お見積りのご依頼など、お気軽にお問い合わせください。</p><a class="btn" href="#contact">お問い合わせ</a></div></section>
+</main>
+<footer><div><svg class="logo" viewBox="0 0 552 128" role="img" aria-label="株式会社アイビーコーポレーション"><use href="#lk"/></svg>〒104-0061 東京都中央区銀座一丁目12番4号 <span class="nb">N&amp;E BLD 7階</span></div><ul><li><a href="#company">企業情報</a></li><li><a href="#service">サービス</a></li><li><a href="#recruit">採用情報</a></li><li><a href="#news">お知らせ</a></li><li><a href="#contact">プライバシーポリシー</a></li><li><a href="#contact">情報セキュリティ方針</a></li></ul><small>写真はイメージです。© 株式会社アイビーコーポレーション</small></footer>
+<script type="module" src="js/b.js"></script>
+</body></html>
